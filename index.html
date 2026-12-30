@@ -9,7 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@300;400;700&display=swap"
+        rel="stylesheet">
     <script defer src="scripts/scripts_data.js"></script>
     <!-- Prism Syntax Highlighting -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
@@ -18,19 +20,27 @@
     <style>
         /* --- CSS VARIABLES & RESET --- */
         :root {
-            --primary: #203a43;
-            --accent: #2c5364;
-            --highlight: #0f4c81;
+            --primary: #125468;
+            /* Dark teal for main headings */
+            --accent: #197c92;
+            /* Medium teal */
+            --highlight: #2492a8;
+            /* Slightly lighter teal for links, buttons, highlights */
             --gold: #d4af37;
-            --bg-light: #f8f9fa;
-            --text-dark: #2c3e50;
-            --text-light: #5f6c7b;
+            --bg-light: #eef4f5;
+            /* Light grey-blue for pill backgrounds */
+            --text-dark: #334155;
+            /* Dark slate grey for text */
+            --text-light: #64748b;
+            /* Lighter slate grey */
             --white: #ffffff;
-            --border: #e9ecef;
+            --border: #dfe9eb;
+            --font-body: 'Roboto', sans-serif;
+            --font-heading: 'Merriweather', serif;
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
+            font-family: var(--font-body);
             line-height: 1.5;
             color: var(--text-dark);
             margin: 0;
@@ -76,8 +86,7 @@
 
         /* --- HEADER & NAV --- */
         header {
-            background-color: #f4f4f4;
-            /* Light grey background */
+            background-color: var(--white);
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
             position: sticky;
             top: 0;
@@ -90,9 +99,11 @@
 
         nav {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             padding: 15px 0;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .logo {
@@ -106,34 +117,30 @@
 
         .nav-links {
             display: flex;
-            justify-content: space-between;
-            flex: 1;
-            margin-left: 0px;
-            /* Spacing between logo and first button */
+            justify-content: space-evenly;
+            width: 100%;
+            margin: 0 15px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .nav-btn {
-            background: none;
-            border: none;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 20px;
             cursor: pointer;
-            font-family: 'Roboto', sans-serif;
-            color: var(--text-dark);
+            font-family: var(--font-body);
+            color: var(--text-light);
             font-weight: 500;
             font-size: 0.95rem;
-            padding: 5px 10px;
+            padding: 8px 16px;
             transition: all 0.2s;
-        }
-
-        .nav-btn:last-child {
-            padding-right: 0;
-            /* Flush to right */
         }
 
         .nav-btn:hover,
         .nav-btn.active {
             color: var(--highlight);
-            background-color: var(--bg-light);
-            border-radius: 4px;
+            border-color: var(--highlight);
         }
 
         /* --- HERO ---
@@ -177,8 +184,14 @@
         .tab-content {
             display: none !important;
             /* Forces all tabs to be hidden by default */
-            animation: fadeIn 0.5s;
-            padding-bottom: 15px;
+            animation: fadeIn 0.2s ease-out;
+            background-color: var(--white);
+            padding: 40px;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            margin-top: 25px;
+            margin-bottom: 40px;
         }
 
         .tab-content.active-tab {
@@ -189,12 +202,10 @@
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(10px);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
             }
         }
 
@@ -221,8 +232,17 @@
         .research-entry {
             display: flex;
             gap: 30px;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
             align-items: flex-start;
+            background-color: var(--white);
+            padding: 25px;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .research-entry:last-child {
+            margin-bottom: 0;
         }
 
         .research-text {
@@ -233,9 +253,17 @@
             margin-top: 0;
         }
 
+        .research-text p:last-child {
+            margin-bottom: 0;
+        }
+
         .research-figure {
             flex: 2;
             min-width: 200px;
+        }
+
+        .research-figure img {
+            border-radius: 8px;
         }
 
         /* --- IMAGE PLACEHOLDERS --- */
@@ -296,7 +324,7 @@
         }
 
         .list-item em {
-            color: var(--highlight);
+            color: #000;
         }
 
         .abstract-btn {
@@ -360,7 +388,7 @@
 
         /* --- CONTACT --- */
         .contact-box {
-            background: var(--bg-light);
+            background: var(--white);
             padding: 30px;
             border-radius: 8px;
             text-align: center;
@@ -383,6 +411,7 @@
             margin-left: auto;
             margin-right: auto;
             margin-bottom: 100px;
+            border-radius: 8px;
         }
 
         /* --- CAROUSEL --- */
@@ -503,9 +532,14 @@
                 color: var(--highlight);
             }
 
+            .tab-content {
+                padding: 20px;
+            }
+
             .research-entry {
                 flex-direction: column;
                 gap: 15px;
+                padding: 18px;
             }
 
             .research-figure {
@@ -759,19 +793,21 @@
                 buttons[i].classList.remove("active");
             }
 
-            // 3. Show the specific tab
+            // 3. Show name/hero header ONLY on About (and initial load); hide on all other tabs
+            var hero = document.querySelector(".hero");
+            if (hero) {
+                hero.style.display = (tabName === "about") ? "" : "none";
+            }
+
+            // 4. Show the specific tab without native hash-scroll jumping
             var target = document.getElementById(tabName);
             if (target) {
                 target.classList.add("active-tab");
-
-                // FORCE URL UPDATE
-                window.location.hash = tabName;
-
-                // Optional: Scroll to top of content to prevent "jumping"
+                history.replaceState(null, "", "#" + tabName);
                 window.scrollTo(0, 0);
             }
 
-            // 4. Highlight the button
+            // 5. Highlight the button
             var allButtons = document.querySelectorAll('.nav-btn');
             allButtons.forEach(btn => {
                 if (btn.getAttribute('onclick').includes("'" + tabName + "'")) {
@@ -785,8 +821,8 @@
             // Read the hash from URL (e.g., "#contact")
             var hash = window.location.hash.substring(1);
 
-            if (hash) {
-                // If URL has a hash, open that tab
+            if (hash && document.getElementById(hash)) {
+                // If URL has a valid hash, open that tab
                 openTab(hash);
             } else {
                 // If no hash, force "about"
@@ -826,7 +862,6 @@
                     <button class="nav-btn" onclick="openTab('publications')">Publications</button>
                     <button class="nav-btn" onclick="openTab('talks')">Talks/Posters</button>
                     <button class="nav-btn" onclick="openTab('awards')">Awards</button>
-                    <button class="nav-btn" onclick="openTab('scripts')">Scripts/Links</button>
                     <button class="nav-btn" onclick="openTab('contact')">Contact</button>
                 </div>
             </nav>
@@ -990,6 +1025,23 @@
 
             <h3><strong>Postdoctoral Research</strong></h3>
 
+
+            <div class="research-entry">
+                <div class="research-text">
+                    <p class="justified-text"><strong>The evolutionary forces responsible for the extinction and
+                            emergence of SI
+                            classes
+                        </strong><br>We study that how multiple SI classes get extinct. [on going]<br></p>
+                </div>
+                <div class="research-figure">
+                    <!-- <div class="img-placeholder"> -->
+                    <!-- [Figure: Genetic Network Evolution] -->
+                    <!-- style="width: 100%; aspect-ratio: 1.5; object-fit: cover; object-position: top; display: block; margin-top: 0px;" loading="lazy" -->
+                    <img src="figures/figures.008.png" alt="Plant Model"
+                        style="width: 100%; height: auto; display: block; margin-top: 0px;" loading="lazy">
+                </div>
+            </div>
+
             <div class="research-entry">
                 <div class="research-text">
                     <p class="justified-text"><strong>How structure shapes the allele diversity in self-incompatible
@@ -1004,10 +1056,6 @@
                         style="width: 100%; height: auto; display: block; margin-top: 0px;" loading="lazy">
                 </div>
             </div>
-
-            <p>
-                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-            </p>
 
             <div class="research-entry">
                 <div class="research-text">
@@ -1032,10 +1080,6 @@
                 </div>
             </div>
 
-            <p>
-                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-            </p>
-
             <div class="research-entry">
                 <div class="research-text">
                     <p class="justified-text"><strong>Reconciling conflicting selection pressures in
@@ -1057,10 +1101,6 @@
                         style="width: 100%; height: auto; display: block; margin-top: 0px;" loading="lazy">
                 </div>
             </div>
-
-            <p>
-                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-            </p>
 
             <div class="research-entry">
                 <div class="research-text">
@@ -1085,10 +1125,6 @@
                         style="width: 100%; height: auto; display: block; margin-top: 0px;" loading="lazy">
                 </div>
             </div>
-
-            <p>
-                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-            </p>
 
             <h3><strong>PhD Research</strong></h3>
 
@@ -1120,10 +1156,6 @@
                         style="width: 100%; height: auto; display: block; margin-top: 0px;" loading="lazy">
                 </div>
             </div>
-
-            <p>
-                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-            </p>
 
             <div class="research-entry">
                 <div class="research-text">
@@ -1162,10 +1194,6 @@
                 </div>
             </div>
 
-            <p>
-                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-            </p>
-
             <div class="research-entry">
                 <div class="research-text">
                     <p class="justified-text"><strong>Nucleus and noise regulating cell fate decision</strong> <br>We
@@ -1203,10 +1231,6 @@
                         style="width: 100%; height: auto; display: block; margin-top: 0px;" loading="lazy">
                 </div>
             </div>
-
-            <p>
-                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-            </p>
 
             <div class="research-entry">
                 <div class="research-text">
@@ -1314,14 +1338,23 @@
             <h2 class="section-title">Publications</h2>
             <h3></h3>
             <ol reversed>
+                <li class="pub-item"><span class="pub-title">Elucidating the role of gene conversion in the evolution of
+                        the RNase-based self-incompatibility in plants.</span><br>
+                    David Sayag, <strong>Amit Jangid</strong>, and T. Friedlander. <a
+                        href="https://www.biorxiv.org/content/10.64898/2026.12.14.774022v1.abstract"
+                        target="_blank"><em><span style="color: rgb(242, 7, 226);">bioRxiv</span></em></a> (2026).
+                    [Under review at <em>Genetics</em>]
+                </li>
                 <li class="pub-item"><span class="pub-title">Volatile but
                         persistent co-existence of self-compatibility and self-incompatibility in plants.</span><br>
                     <strong>Amit Jangid</strong>, O. N. Feldheim and T. Friedlander. <a
                         href="https://doi.org/10.1103/lc75-8bf3" target="_blank"><em><span
-                                style="color: rgb(242, 7, 226);">PRX Life</span></em></a> 4(4), 043005 (2026). [<span style="color: rgb(88, 31, 219);"><strong>Featured</strong></span> in Physics, <a
+                                style="color: rgb(242, 7, 226);">PRX Life</span></em></a> 4(4), 043005 (2026). [<span
+                        style="color: rgb(88, 31, 219);"><strong>Featured</strong></span> in Physics, <a
                         href="https://physics.aps.org/articles/v19/140" target="_blank"><em><span
-                                style="color: rgb(122, 18, 18);">viewpoint</span></em></a>, <a href="https://phys.org/news/2026-10-reproductive-strategies-easily-thought.html" target="_blank"><em><span
-                                style="color: rgb(122, 18, 18);">press release</span></em></a> ]
+                                style="color: rgb(122, 18, 18);">viewpoint</span></em></a>, <a
+                        href="https://phys.org/news/2026-10-reproductive-strategies-easily-thought.html"
+                        target="_blank"><em><span style="color: rgb(122, 18, 18);">press release</span></em></a>]
                 </li>
                 <li class="pub-item">
                     <span class="pub-title">Reconciling conflicting selection pressures in the plant collaborative
@@ -1346,8 +1379,9 @@
                         target="_blank"><em><span style="color: rgb(242, 7, 226);">Nat.
                                 Commun.</span></em></a> 15(1) (2024). [<span style="color: rgb(88, 31, 219);"><strong>*
                             co-first
-                            author</strong></span>, <a href="https://europeanfriends.huji.ac.il/news/clone-predicting-ptsd-post-conflict-israel" target="_blank"><em><span
-                                style="color: rgb(122, 18, 18);">press release</span></em></a> ]</li>
+                            author</strong></span>, <a
+                        href="https://europeanfriends.huji.ac.il/news/clone-predicting-ptsd-post-conflict-israel"
+                        target="_blank"><em><span style="color: rgb(122, 18, 18);">press release</span></em></a>]</li>
                 <li class="pub-item"><span class="pub-title">Modeling of indirect cell-cell interaction networks
                         mediated by IFN-$\gamma$/IL-4 cytokines involved in atopic dermatitis.</span><br>R. Pandey,
                     <strong>Amit Jangid</strong>, R. G. Vinjamuri and R. Ramaswamy. <a
@@ -1374,9 +1408,6 @@
                     NF-$\kappa$B ensembles in a coupled diffusive environment driven by TNF-$\alpha$.</span> (in
                 preparation).
             </div>
-            <div class="pub-item"><strong>Amit Jangid</strong> and U. Singh. <span class="pub-title">Dynamics of
-                    different biological
-                    oscillators coupled via delta notch signal.</span> (in preparation).</div>
         </div>
 
         <div id="talks" class="tab-content">
@@ -1619,22 +1650,22 @@
             <h2 class="section-title">Awards & Honors</h2>
             <h3></h3>
             <ol reversed>
-                <li class="list-item highlight-award"><strong>Lady Davis Postdoctoral Fellowship</strong> (Oct 2025 -
+                <li class="list-item"><strong>Lady Davis Postdoctoral Fellowship</strong> (Oct 2025 -
                     Sep 2026), Hebrew University of Jerusalem, Israel.</li>
-                <li class="list-item highlight-award"><strong>Golda Meir Postdoctoral Fellowship</strong> (Oct 2024 -
+                <li class="list-item"><strong>Golda Meir Postdoctoral Fellowship</strong> (Oct 2024 -
                     Sep 2025), Hebrew University of Jerusalem, Israel.</li>
                 <!-- <li class="list-item"><strong>Postdoctoral Fellowship</strong> (2022-Present), Hebrew University of -->
                 <!-- Jerusalem, Israel.</li> -->
                 <li class="list-item"><strong>Travel grant, International Center for Theoretical Physics (ICTP), Trieste
                     </strong>(2018).</li>
-                <li class="list-item highlight-award"><strong>UGC-SRF (Senior Research Fellow) Scholarship</strong>
+                <li class="list-item"><strong>UGC-SRF (Senior Research Fellow) Scholarship</strong>
                     (Jan 2018 - Dec 2020).</li>
-                <li class=" list-item"><strong>Best presentation award</strong> at the Annual Students Symposium-2017
+                <li class="list-item"><strong>Best presentation award</strong> at the Annual Students Symposium-2017
                     JNU New Delhi.</li>
                 <li class="list-item"><strong>First Ranker</strong> in Pre-PhD examination (2016).</li>
                 <li class="list-item"><strong>GATE-2018 in Physics</strong>, Rank: 1274, Percentile: 90.57.</li>
                 <li class="list-item"><strong>GATE-2016 in Physics</strong>, Rank: 1603, Percentile: 83.82.</li>
-                <li class="list-item highlight-award"><strong>UGC-JRF (Junior Research Fellow) Scholarship</strong>
+                <li class="list-item"><strong>UGC-JRF (Junior Research Fellow) Scholarship</strong>
                     (Jan 2016 - Dec 2017).</li>
                 <li class="list-item"><strong>CSIR-UGC NET for JRF in Physics</strong>, Rank: 157, Percentile: over
                     99.0 (2015).</li>
@@ -1644,102 +1675,17 @@
             </ol>
         </div>
 
-        <div id="scripts" class="tab-content">
-            <h2 class="section-title">Scripts/Links</h2>
-            <!-- <h3>Scripts/Links</h3> -->
-            <h3 style="margin-top: 20px; margin-bottom: 0;">Evolution of S-RNase-based self-incompatibility in the
-                collaborative non-self recognition (CNSR) system in the structured and panmictic populations.</h3>
-            <div class="indent-section">
-                <p style="margin-top: 0;">Following Python scripts are common for the collaborative non-self recognition
-                    (CNSR) mechanism in S-RNase-based self-incompatibility (SI) system in plants.</p>
-            </div>
-
-            <div class="indent-section">
-                <p style="margin-top: 20px;"><strong>Initialization</strong><br>
-                    This script generates the initial population of self-incompatible haplotypes. There are 10
-                    distinct haplotypes and each haplotype has 1 RNase and 9 SLFs.</p>
-
-                <div class="code-container" data-src="scripts/cnsr_diploid_common/initial_prior.py">
-                    <div class="code-header">
-                        <span class="code-title">initial_prior.py</span>
-                        <div class="code-controls">
-                            <button class="control-btn" onclick="copyCode(this)">Copy code</button>
-                            <button class="control-btn" onclick="toggleCode(this)">Expand</button>
-                        </div>
-                    </div>
-                    <div class="code-content" id="code-testing_funs">
-                        <pre><code class="language-python">Click Expand to load script...</code></pre>
-                    </div>
-                    <div class="code-footer">
-                        <button class="control-btn" onclick="copyCode(this)">Copy code</button>
-                        <button class="control-btn" onclick="toggleCode(this)">Collapse</button>
-                    </div>
-                </div>
-
-                <p style="margin-top: 30px;"><strong>Interaction</strong><br>
-                    After initializing the population, we run a stochastic simulation to observe how traits
-                    evolve over many generations.</p>
-            </div>
-
-            <!-- <div class="code-container" data-src="scripts/cnsr_diploid_common/initial_prior.py">
-                <div class="code-header">
-                    <span class="code-title">initial_prior.py</span>
-                    <div class="code-controls">
-                        <button class="control-btn" onclick="copyCode(this)">Copy code</button>
-                        <button class="control-btn" onclick="toggleCode(this)">Expand</button>
-                    </div>
-                </div>
-                <div class="code-content" id="code-demo_simulation_1">
-                    <pre><code class="language-python">Click Expand to load script...</code></pre>
-                </div>
-            </div> -->
-
-            <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-
-            <h3 style="margin-top: 20px; margin-bottom: 0;">Volatile but persistent co-existence of
-                self-compatibility and self-incompatibility in plants.</h3>
-            <div class="indent-section">
-                <p style="margin-top: 0;">This project explores the transitions among three different plant mating
-                    modes:
-                    self-compatible (SC), self-incompatible (SI), and mixture of both, and the dynamics and stability
-                    of mixed-mating states.</p>
-            </div>
-
-            <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-
-            <h3 style="margin-top: 20px; margin-bottom: 0;">Reconciling conflicting selection pressures in the
-                plant collaborative non-self recognition self-incompatibility system.</h3>
-            <div class="indent-section">
-                <p style="margin-top: 0;">This project investigates how self-incompatibility systems in plants evolve
-                    under conflicting pressures to specifically identify partners while avoiding self-compatibility.</p>
-            </div>
-
-
-            <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
-
-            <h3 style="margin-top: 20px; margin-bottom: 0;">The role of promiscuous molecular recognition in
-                the evolution of RNase-based self-incompatibility in plants.</h3>
-            <div class="indent-section">
-                <p style="margin-top: 0;">This project explores how biological networks expand and shrink over time
-                    by
-                    incorporating interaction promiscuity and multiple protein partners.</p>
-            </div>
-
-        </div>
-
-
         <div id="contact" class="tab-content">
             <h2 class="section-title">Contact</h2>
             <h3></h3>
             <div class="contact-box">
                 <p style="font-size: 1.2rem; margin-bottom: 20px;">Open to Collaboration:<br><br>
-                    <strong>Quantitative & Systems Biology | Complex Systems</strong><br> 
+                    <strong>Quantitative & Systems Biology | Complex Systems</strong><br>
                     Gene Regulatory Networks | Self-incompatibility | Population Genetics <br>
                 </p>
 
                 <div class="contact-details">
                     <p><strong>Email:</strong> <a href="mailto:amit.jangid.rd@gmail.com">amit.jangid.rd@gmail.com</a>
-                    <!-- <p><strong>Email:</strong> <a href="mailto:amit.jangid.rd@tuta.com">amit.jangid.rd@tuta.com</a> -->
                     </p>
                     <!-- <p><strong>Phone:</strong> +972-54-838-5807</p> -->
                     <hr style="width: 75%; margin: 20px auto; border-top: 1px solid #ddd;">
